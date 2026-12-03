@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Un Passo — Scarica su Google Play</title>
+  <title>Un Passo — Google Play</title>
   <style>
     :root {
       --bg: #f5f3ef;
@@ -40,22 +40,56 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 32px 24px;
+      padding: 24px;
       box-shadow: 0 14px 36px rgba(28, 30, 33, 0.06);
       text-align: center;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
       background: var(--badge-bg);
       color: var(--badge-text);
       font-size: 0.78rem;
       font-weight: 600;
       padding: 6px 12px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(28, 30, 33, 0.08);
     }
 
     h1 {
@@ -122,30 +156,97 @@
 </head>
 <body>
   <main class="card">
-    <div class="badge">Zero account · Dati in locale</div>
+    <div class="top-bar">
+      <div class="badge" id="badge">Zero account · Dati in locale</div>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="it">IT</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+
     <h1>Un Passo</h1>
-    <p class="subtitle">
+    <p class="subtitle" id="subtitle">
       Uno spazio quotidiano leggero per fermarti un attimo: umore, diario, spunti musicali, curiosità e assistente AI locale sul tuo dispositivo.
     </p>
 
-    <div class="highlights">
+    <div class="highlights" id="highlights">
       <span class="pill">AI locale</span>
-      <span class="pill">Umore & diario</span>
-      <span class="pill">Musica & curiosità</span>
+      <span class="pill">Umore &amp; diario</span>
+      <span class="pill">Musica &amp; curiosità</span>
       <span class="pill">Privacy first</span>
     </div>
 
     <a
       class="btn-primary"
+      id="cta-btn"
       href="https://play.google.com/store/apps/details?id=com.unpasso"
       rel="noopener noreferrer"
     >
       Scarica su Google Play
     </a>
 
-    <p class="helper">
+    <p class="helper" id="helper">
       Se il link non apre direttamente l'app del Play Store dal browser interno di Instagram, tocca il menu in alto e scegli <strong>Apri nel browser</strong>.
     </p>
   </main>
+
+  <script>
+    const translations = {
+      it: {
+        htmlLang: "it",
+        title: "Un Passo — Scarica su Google Play",
+        badge: "Zero account · Dati in locale",
+        subtitle: "Uno spazio quotidiano leggero per fermarti un attimo: umore, diario, spunti musicali, curiosità e assistente AI locale sul tuo dispositivo.",
+        pills: ["AI locale", "Umore & diario", "Musica & curiosità", "Privacy first"],
+        cta: "Scarica su Google Play",
+        helper: "Se il link non apre direttamente l'app del Play Store dal browser interno di Instagram, tocca il menu in alto e scegli <strong>Apri nel browser</strong>."
+      },
+      en: {
+        htmlLang: "en",
+        title: "Un Passo — Get it on Google Play",
+        badge: "No account · Local data",
+        subtitle: "A calm daily space to pause and check in: mood, journal, music picks, fun facts, and a local AI assistant right on your device.",
+        pills: ["Local AI", "Mood & journal", "Music & fun facts", "Privacy first"],
+        cta: "Get it on Google Play",
+        helper: "If the link does not open the Play Store app from Instagram's in-app browser, tap the top menu and choose <strong>Open in browser</strong>."
+      }
+    };
+
+    const badgeEl = document.getElementById("badge");
+    const subtitleEl = document.getElementById("subtitle");
+    const highlightsEl = document.getElementById("highlights");
+    const ctaEl = document.getElementById("cta-btn");
+    const helperEl = document.getElementById("helper");
+    const buttons = document.querySelectorAll(".lang-btn");
+
+    function setLanguage(lang) {
+      const data = translations[lang] || translations.it;
+      document.documentElement.lang = data.htmlLang;
+      document.title = data.title;
+      badgeEl.textContent = data.badge;
+      subtitleEl.textContent = data.subtitle;
+      ctaEl.textContent = data.cta;
+      helperEl.innerHTML = data.helper;
+
+      highlightsEl.innerHTML = "";
+      data.pills.forEach((pillText) => {
+        const span = document.createElement("span");
+        span.className = "pill";
+        span.textContent = pillText;
+        highlightsEl.appendChild(span);
+      });
+
+      buttons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    const browserLang = (navigator.language || "it").toLowerCase().startsWith("en") ? "en" : "it";
+    setLanguage(browserLang);
+  </script>
 </body>
 </html>
