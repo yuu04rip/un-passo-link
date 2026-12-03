@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Un Passo — Google Play</title>
+  <title>Un Passo — Scarica su Google Play</title>
   <style>
     :root {
       --bg: #f5f3ef;
@@ -152,6 +152,21 @@
       line-height: 1.45;
       color: var(--muted);
     }
+
+    .footer-links {
+      margin-top: 12px;
+      font-size: 0.8rem;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
   </style>
 </head>
 <body>
@@ -188,6 +203,17 @@
     <p class="helper" id="helper">
       Se il link non apre direttamente l'app del Play Store dal browser interno di Instagram, tocca il menu in alto e scegli <strong>Apri nel browser</strong>.
     </p>
+
+    <div class="footer-links">
+      <a
+        id="privacy-link"
+        href="https://yuu04rip.github.io/unpasso-privacy/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Informativa sulla privacy
+      </a>
+    </div>
   </main>
 
   <script>
@@ -199,7 +225,8 @@
         subtitle: "Uno spazio quotidiano leggero per fermarti un attimo: umore, diario, spunti musicali, curiosità e assistente AI locale sul tuo dispositivo.",
         pills: ["AI locale", "Umore & diario", "Musica & curiosità", "Privacy first"],
         cta: "Scarica su Google Play",
-        helper: "Se il link non apre direttamente l'app del Play Store dal browser interno di Instagram, tocca il menu in alto e scegli <strong>Apri nel browser</strong>."
+        helper: "Se il link non apre direttamente l'app del Play Store dal browser interno di Instagram, tocca il menu in alto e scegli <strong>Apri nel browser</strong>.",
+        privacy: "Informativa sulla privacy"
       },
       en: {
         htmlLang: "en",
@@ -208,7 +235,8 @@
         subtitle: "A calm daily space to pause and check in: mood, journal, music picks, fun facts, and a local AI assistant right on your device.",
         pills: ["Local AI", "Mood & journal", "Music & fun facts", "Privacy first"],
         cta: "Get it on Google Play",
-        helper: "If the link does not open the Play Store app from Instagram's in-app browser, tap the top menu and choose <strong>Open in browser</strong>."
+        helper: "If the link does not open the Play Store app from Instagram's in-app browser, tap the top menu and choose <strong>Open in browser</strong>.",
+        privacy: "Privacy Policy"
       }
     };
 
@@ -217,6 +245,7 @@
     const highlightsEl = document.getElementById("highlights");
     const ctaEl = document.getElementById("cta-btn");
     const helperEl = document.getElementById("helper");
+    const privacyEl = document.getElementById("privacy-link");
     const buttons = document.querySelectorAll(".lang-btn");
 
     function setLanguage(lang) {
@@ -227,6 +256,7 @@
       subtitleEl.textContent = data.subtitle;
       ctaEl.textContent = data.cta;
       helperEl.innerHTML = data.helper;
+      privacyEl.textContent = data.privacy;
 
       highlightsEl.innerHTML = "";
       data.pills.forEach((pillText) => {
